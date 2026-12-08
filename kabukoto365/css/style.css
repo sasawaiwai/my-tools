@@ -1084,6 +1084,27 @@ header nav {
     overflow: hidden;
 }
 
+/* Rakutenロゴと「楽天で購入」ボタンの間隔（コード非改変） */
+.rakuten-slot img[src*="rl.svg"] {
+    margin-right: 10px !important;
+}
+.rakuten-slot div[style*="background-color:#bf0000"] {
+    margin-left: 10px !important;
+}
+
+/* 楽天カード内のテーブル・div・iframeを親幅に収める（コード非改変） */
+.rakuten-slot table,
+.rakuten-slot div {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+.rakuten-slot div[style] {
+    width: 100% !important;
+}
+.rakuten-slot iframe {
+    max-width: 100% !important;
+    width: 100% !important;
+}
 .rakuten-slot img {
     max-width: 100%;
     height: auto;
