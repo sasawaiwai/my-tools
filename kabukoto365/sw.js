@@ -1,5 +1,5 @@
 // デプロイ時にバージョンを更新するとキャッシュが再構築される
-const CACHE_NAME = 'kabukoto365-v8';
+const CACHE_NAME = 'kabukoto365-v9';
 
 // キャッシュするファイルリスト
 const urlsToCache = [

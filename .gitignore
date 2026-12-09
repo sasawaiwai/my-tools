@@ -24,3 +24,4 @@ same.*
 # AI作業用の指示書・設定（公開しない）
 CLAUDE.md
 .claude/
+*.backup.html
