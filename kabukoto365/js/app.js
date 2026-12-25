@@ -556,11 +556,21 @@ function showQuoteDetail(event) {
     document.getElementById('modal-title').textContent = '格言の詳細';
     document.getElementById('modal-quote').textContent = quoteData.quote;
     document.getElementById('modal-source').textContent = `- ${quoteData.source || '株の格言'} -`;
-    document.getElementById('modal-explanation').textContent = quoteData.explanation || '詳細情報はありません。';
+    // 解説がない格言では、解説の行ごと出さない
+    const explanationElement = document.getElementById('modal-explanation');
+    explanationElement.textContent = quoteData.explanation || '';
+    explanationElement.style.display = quoteData.explanation ? '' : 'none';
     
     // 楽天アフィカードHTMLを表示（examplesの代わり）
     const examplesElement = document.getElementById('modal-examples');
     examplesElement.innerHTML = '';
+    examplesElement.style.display = quoteData.rakutenHtml ? '' : 'none';
+    
+    // 広告であることを、商品カードのすぐ上に示す
+    const adLabel = document.createElement('p');
+    adLabel.className = 'rakuten-label';
+    adLabel.textContent = '広告（楽天アフィリエイト）';
+    examplesElement.appendChild(adLabel);
     
     // 楽天アフィカード表示用コンテナを追加
     const rakutenSlot = document.createElement('div');
